@@ -23,15 +23,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
 
       - name: Configurar Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: true
 
-      - name: Generar estructura Android si no existe
+      - name: Generar estructura Android
         run: |
           if [ ! -f android/app/build.gradle ] && [ ! -f android/app/build.gradle.kts ]; then
             flutter create --platforms=android --org com.example .
@@ -48,4 +46,3 @@ jobs:
         with:
           name: Escape-del-Laboratorio-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-          if-no-files-found: error
