@@ -254,7 +254,12 @@ class _GameScreenState extends State<GameScreen> {
     setState(() {
       elapsedTicks++;
       final speed = 3.5 + level * .12;
-      vx = (rightHeld ? speed : 0) - (leftHeld ? speed : 0);\n      if (vx > 0) facingRight = true; else if (vx < 0) facingRight = false;
+      vx = (rightHeld ? speed : 0) - (leftHeld ? speed : 0);
+      if (vx > 0) {
+        facingRight = true;
+      } else if (vx < 0) {
+        facingRight = false;
+      }
       final oldBottom = py + 38;
       px = (px + vx).clamp(0, worldW - 30).toDouble();
       vy = math.min(12, vy + .52);
@@ -624,6 +629,7 @@ class GamePainter extends CustomPainter {
   final bool hasKey;
   final LevelTheme theme;
   final List<Reward> rewards;
+  final List<Bullet> bullets;
   GamePainter({required this.level, required this.playerX, required this.playerY, required this.platforms, required this.enemies, required this.keyRect, required this.doorRect, required this.hasKey, required this.theme, required this.invulnerable, required this.rewards, required this.bullets});
 
   @override
